@@ -1,0 +1,65 @@
+# Build outputs
+build/
+bin/
+obj/
+out/
+Debug/
+Release/
+*.o
+*.obj
+*.a
+*.so
+*.dll
+*.exe
+*.elf
+*.map
+*.hex
+*.bin
+*.img
+*.uf2
+
+# QNX / Momentics / Eclipse metadata
+.metadata/
+.settings/
+.project
+.cproject
+*.launch
+*.qnx
+*.sym
+*.srec
+
+# C/C++ generated files
+*.d
+*.gcda
+*.gcno
+*.gcov
+compile_commands.json
+
+# Logs and runtime output
+*.log
+logs/
+captures/
+serial_logs/
+
+# Local configuration and secrets
+.env
+.env.*
+*.local
+config/local.*
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Python helper caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+_vendor_pdf/
+_analysis_text/
+

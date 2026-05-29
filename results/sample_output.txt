@@ -1,0 +1,56 @@
+Documented IMU result cases
+===========================
+
+The supplied project report documents the following observed output behavior
+for the Raspberry Pi 4 + MPU6050 + QNX RTOS console application.
+
+I2C validation:
+- I2C device scan completed successfully.
+- WHO_AM_I register read confirmed the MPU6050 address and hardware setup.
+
+Sample motion states:
+
+1. Sensor flat on table, no motion
+   Accel [g]        X ~= 0.00, Y ~= 0.00, Z ~= +1.00
+   Gyro [dps]       X ~= 0.0,  Y ~= 0.0,  Z ~= 0.0
+   Temperature [C]  ~= 29-30
+   Note             Gravity mainly appears on Z; gyro remains near zero.
+
+2. Sensor tilted forward, pitch
+   Accel [g]        X ~= +0.35, Y ~= -0.60, Z ~= +0.67
+   Gyro [dps]       X ~= -3.9,  Y ~= +1.6,  Z ~= -2.1
+   Temperature [C]  ~= 29.5
+   Note             X/Y change from zero and Z drops from 1 g under tilt.
+
+3. Sensor tilted sideways, roll
+   Accel [g]        X ~= -0.7, Y ~= 0.0, Z ~= +0.7
+   Gyro [dps]       X ~= 0.0,  Y ~= +/-3.0, Z ~= -2.0
+   Temperature [C]  ~= 29-30
+   Note             Roll tilt redistributes gravity between X and Z.
+
+4. Slow manual rotation about Z axis
+   Accel [g]        X ~= 0, Y ~= 0, Z ~= 1
+   Gyro [dps]       X ~= 0.0, Y ~= 0.0, Z ~= +20 to +50
+   Temperature [C]  ~= 29-30
+   Note             Gyro Z becomes non-zero and scales with rotation speed.
+
+5. Fast rotation or sudden shake
+   Accel [g]        X, Y, Z rapidly vary from about -1 to +1
+   Gyro [dps]       X, Y, Z spikes up to about +/-100 to +/-200
+   Temperature [C]  slight change
+   Note             Accelerometer and gyroscope show sharp dynamic peaks.
+
+6. Sensor stationary after motion
+   Accel [g]        X -> 0, Y -> 0, Z -> 1
+   Gyro [dps]       X -> 0, Y -> 0, Z -> 0
+   Temperature [C]  ~= 29-30
+   Note             Values settle, confirming stability after movement.
+
+7. Vibration without tilt
+   Accel [g]        X and Y show small offsets, Z ~= 1.0
+   Gyro [dps]       X, Y, Z show small oscillations around +/-1 to +/-5
+   Note             Console output indicates vibration-induced oscillation.
+
+Documented error case:
+Error: failed to read accel/gyro block
+
